@@ -1,0 +1,34 @@
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addTodo } from "../Todos/todoSlice";
+import { TiPlus } from "react-icons/ti";
+
+
+export default function TodoForm() {
+  const [text, setText] = useState("");
+  const dispatch = useDispatch();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    dispatch(addTodo(text));
+    setText("");
+  };
+
+  return (
+    
+    
+      <form onSubmit={handleSubmit} className="mb-6 todo-form flex items-center justify-center gap-5 ">
+        <input className="input"
+          type="text"
+          placeholder="TodoList kiriting"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <button  onClick={addTodo} type="submit" className='btn btn-info text-xl text-white'>
+              <TiPlus/>
+            </button>
+      </form>
+    
+  );
+}

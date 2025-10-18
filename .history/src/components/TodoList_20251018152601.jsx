@@ -1,0 +1,34 @@
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { removeTodo } from "../features/Todos/todoSlice";
+
+function TodoList() {
+  const todos = useSelector((state) => state.todos.list);
+  const dispatch = useDispatch();
+
+  if (todos.length === 0) {
+    return <span>Hozircha Todo List yo'q</span>;
+  }
+
+  return (
+    <div className="flex items-center  max-w-[500px] shadow">
+      <ul>
+        {todos.map((todo) => {
+          return (
+            <li key={todo.id}>
+              <span>{todo.text}</span>
+              <button
+                className="btn btn-error"
+                onClick={() => dispatch(removeTodo(todo.id))}
+              >
+                Delete
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;

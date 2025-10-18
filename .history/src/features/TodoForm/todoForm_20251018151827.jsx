@@ -1,0 +1,28 @@
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addTodo } from "../Todos/todoSlice";
+
+export default function TodoForm() {
+  const [text, setText] = useState("");
+  const dispatch = useDispatch();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    dispatch(addTodo(text));
+    setText("");
+  };
+
+  return (
+    // <h1>Todo List</h1>
+    <form onSubmit={handleSubmit} className="todo-form">
+      <input className="input"
+        type="text"
+        placeholder="TodoList kiriting"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button type="submit">Add</button>
+    </form>
+  );
+}
